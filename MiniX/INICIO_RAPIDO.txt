@@ -1,0 +1,22 @@
+MINIX — VERSÃO CORRIGIDA
+
+1. Extraia esta pasta.
+2. Abra o MySQL e execute database/minix.sql (se o banco ainda não existir).
+3. Confira backend/.env: DB_USER, DB_PASSWORD e DB_NAME devem corresponder ao seu MySQL.
+4. Abra o terminal NA PASTA PRINCIPAL MiniX_Projeto_Completo_Corrigido (a pasta que contém package.json).
+5. Execute: npm install
+6. Execute: npm start
+7. Abra: http://localhost:3000
+
+IMPORTANTE: não abra o frontend pelo Live Server para usar o sistema. O próprio Express já entrega os arquivos do frontend. Se abrir pelo Live Server (5501), a API agora aponta para a porta 3000, mas o modo recomendado é http://localhost:3000.
+
+Se aparecer EADDRINUSE na porta 3000, no CMD execute:
+  netstat -ano | findstr :3000
+Anote o PID da linha LISTENING e finalize SOMENTE esse processo (se for um servidor antigo do MiniX):
+  taskkill /PID NUMERO_DO_PID /F
+Depois execute npm start novamente. Não finalize processos desconhecidos.
+
+Para desenvolvimento com reinício automático: npm run dev (Node.js 18.11+; recomendado Node 20 ou 22). Nodemon foi removido para eliminar a cadeia vulnerável minimatch.
+
+Teste a API em: http://localhost:3000/api/saude
+A resposta esperada é {"status":"ok","banco":"conectado"}.

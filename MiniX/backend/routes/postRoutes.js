@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const auth = require('../middlewares/autenticar');
+const c = require('../controllers/postController');
+router.use(auth);
+router.get('/', c.listar);
+router.post('/', c.criar);
+router.put('/:id', c.atualizar);
+router.delete('/:id', c.excluir);
+router.post('/:id/curtir', c.curtir);
+router.get('/:id/comentarios', c.comentarios);
+router.post('/:id/comentarios', c.comentar);
+module.exports = router;
